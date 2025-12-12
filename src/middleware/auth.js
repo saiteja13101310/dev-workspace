@@ -1,16 +1,28 @@
 const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 
-const authenticate = (req, res, next) => {
+const authenticate = async (req, res, next) => {
   const auth = req.headers.authorization;
   if (!auth?.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'No token provided' });
+    return res.status(401).json({ error: 'Authentication required' });
   }
   try {
-    req.user = jwt.verify(auth.slice(7), process.env.JWT_SECRET);
+    const payload = jwt.verify(auth.slice(7), process.env.JWT_SECRET);
+    const user = await User.findById(payload.id);
+    if (!user) return res.status(401).json({ error: 'User not found' });
+    req.user = user;
     next();
-  } catch {
-    res.status(401).json({ error: 'Invalid or expired token' });
+  } catch (err) {
+    const msg = err.name === 'TokenExpiredError' ? 'Token expired' : 'Invalid token';
+    res.status(401).json({ error: msg });
   }
 };
 
-module.exports = { authenticate };
+const authorize = (...roles) => (req, res, next) => {
+  if (!roles.includes(req.user?.role)) {
+    return res.status(403).json({ error: 'Insufficient permissions' });
+  }
+  next();
+};
+
+module.exports = { authenticate, authorize };
