@@ -1,21 +1,29 @@
 {
   "name": "dev-workspace",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Personal development workspace",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "test": "jest"
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/"
   },
   "dependencies": {
     "express": "^4.18.2",
     "jsonwebtoken": "^9.0.0",
     "bcryptjs": "^2.4.3",
-    "dotenv": "^16.0.3"
+    "dotenv": "^16.0.3",
+    "pg": "^8.11.0",
+    "express-validator": "^7.0.0",
+    "morgan": "^1.10.0",
+    "cors": "^2.8.5"
   },
   "devDependencies": {
     "jest": "^29.0.0",
-    "nodemon": "^3.0.0"
+    "nodemon": "^3.0.0",
+    "supertest": "^6.3.0",
+    "eslint": "^8.0.0"
   }
 }
