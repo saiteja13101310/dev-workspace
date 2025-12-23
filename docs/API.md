@@ -1,22 +1,32 @@
 # API Reference
 
-Base URL: `/api/v1`
+Base URL: `/api/v1`  |  Auth: `Authorization: Bearer <token>`
 
-## Auth
+## Authentication
 
 ### POST /auth/register
-**Body:** `{ name, email, password (min 8) }`
-**Response 201:** `{ user, token }`
+**Body:** `{ name: string, email: string, password: string (min 8) }`
+**201:** `{ user, token, refreshToken }`
 
 ### POST /auth/login
 **Body:** `{ email, password }`
-**Response 200:** `{ user, token }`
+**200:** `{ user, token, refreshToken }`
+
+### POST /auth/logout *(auth)*
+### POST /auth/refresh
+**Body:** `{ refreshToken }`
 
 ## Users
 
-### GET /users/me
-Requires `Authorization: Bearer <token>`
-**Response 200:** `{ id, name, email, role }`
+### GET /users/me *(auth)*
+### PUT /users/me *(auth)*  —  **Body:** `{ name? }`
+### DELETE /users/me *(auth)*
+### GET /users/ *(admin)*
 
-### PUT /users/me
-Update profile.
+## Posts
+
+### GET /posts  —  `?page=1&limit=20`
+### GET /posts/:id
+### POST /posts *(auth)*  —  **Body:** `{ title, content }`
+### PUT /posts/:id *(auth, owner)*
+### DELETE /posts/:id *(auth, owner/admin)*
