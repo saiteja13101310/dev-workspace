@@ -1,12 +1,13 @@
 # dev-workspace
 
-Personal dev workspace — REST API with JWT auth, PostgreSQL, and Jest testing.
+Full-stack dev workspace: REST API, JWT auth, PostgreSQL, Docker, CI/CD.
 
 ## Stack
 - Node.js + Express
 - PostgreSQL / SQLite
 - Jest + Supertest
-- Docker
+- Docker + docker-compose
+- GitHub Actions
 
 ## Quickstart
 ```bash
@@ -20,3 +21,9 @@ npm run dev
 npm test
 npm run test:coverage
 ```
+
+## Deployment
+See [docs/DEPLOY.md](docs/DEPLOY.md) for instructions.
+
+## API Reference
+See [docs/API.md](docs/API.md)
