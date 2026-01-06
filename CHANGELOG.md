@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- PM2 ecosystem config, rate limiters, email templates
+
 ## [0.3.0] - 2026-01-15
 ### Added
 - Rate limiting, role-based access, refresh tokens
