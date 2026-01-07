@@ -32,6 +32,7 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/api/v1', routes);
+// 404 handler
 app.use(notFound);
 app.use(errorHandler);
 
