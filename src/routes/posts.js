@@ -9,6 +9,7 @@ router.get('/:id', getPost);
 router.post('/', authenticate,
   [body('title').notEmpty().isLength({ max: 200 }), body('content').notEmpty()],
   validate, createPost);
+// owner-only
 router.put('/:id', authenticate, validate, updatePost);
 router.delete('/:id', authenticate, deletePost);
 
