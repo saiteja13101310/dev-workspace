@@ -13,7 +13,7 @@ const authenticate = async (req, res, next) => {
     req.user = user;
     next();
   } catch (err) {
-    const msg = err.name === 'TokenExpiredError' ? 'Token expired' : 'Invalid token';
+    const msg = err.name === 'TokenExpiredError' ? 'Token expired, please refresh' : 'Invalid token';
     res.status(401).json({ error: msg });
   }
 };
