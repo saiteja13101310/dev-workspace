@@ -32,6 +32,7 @@ describe('Users', () => {
   });
 });
 
+// Posts tests
 describe('Posts', () => {
   it('GET /posts returns 200', async () => {
     expect((await request(app).get('/api/v1/posts')).status).toBe(200);
