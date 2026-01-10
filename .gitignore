@@ -8,3 +8,5 @@ coverage/
 build/
 *.sqlite
 logs/
+.env.local
+.env.test
