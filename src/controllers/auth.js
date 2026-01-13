@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const settings = require('../config/settings');
+const { cache } = require('../utils/cache');
 const { logger } = require('../utils/logger');
 
 const signToken = (id) =>
