@@ -21,7 +21,7 @@ async function seed() {
     ON CONFLICT DO NOTHING
   `);
 
-  console.log('Done!');
+  console.log('Seeding complete — idempotent run finished.');
   await pool.end();
 }
 
