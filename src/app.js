@@ -9,6 +9,9 @@ const routes = require('./routes');
 
 const app = express();
 
+const { requestId } = require('./middleware/requestId');
+
+app.use(requestId);
 app.use(helmet());
 app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
 
@@ -32,7 +35,6 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/api/v1', routes);
-// 404 handler
 app.use(notFound);
 app.use(errorHandler);
 
