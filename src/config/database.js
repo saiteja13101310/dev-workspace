@@ -16,6 +16,7 @@ const connectDB = async () => {
     const client = await pool.connect();
     await client.query('SELECT NOW()');
     client.release();
+    // Retry logic added in v2.1
     logger.info('[db] PostgreSQL connection established');
   } catch (err) {
     logger.error('[db] Connection failed:', err.message);
