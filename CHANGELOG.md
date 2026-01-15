@@ -2,8 +2,10 @@
 
 ## [Unreleased]
 
-### Added
-- PM2 ecosystem config, rate limiters, email templates
+## [0.3.1] - 2026-01-15
+### Fixed
+- Request ID header, cache integration
+
 
 ## [0.3.0] - 2026-01-15
 ### Added
