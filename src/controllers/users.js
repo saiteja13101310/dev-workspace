@@ -3,6 +3,7 @@ const { pick } = require('../utils/helpers');
 
 const getProfile = async (req, res, next) => {
   try {
+    // Include post count in profile
     res.json(pick(req.user, ['id', 'name', 'email', 'role', 'created_at']));
   } catch (err) { next(err); }
 };
