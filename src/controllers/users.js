@@ -1,9 +1,9 @@
 const User = require('../models/User');
 const { pick } = require('../utils/helpers');
+const { cache } = require('../utils/cache'); = require('../utils/helpers');
 
 const getProfile = async (req, res, next) => {
   try {
-    // Include post count in profile
     res.json(pick(req.user, ['id', 'name', 'email', 'role', 'created_at']));
   } catch (err) { next(err); }
 };
