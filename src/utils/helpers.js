@@ -3,13 +3,12 @@
  * v3.0.0: Added formatDate, chunk, deepClone, retry
  */
 
-// Pagination helper
 const paginate = (total, page = 1, limit = 20) => ({
   total,
   page: parseInt(page),
   limit: parseInt(limit),
   totalPages: Math.ceil(total / limit),
-  hasNext: page * limit < total,
+  hasNext: total > 0 && page * limit < total,
   hasPrev: page > 1,
 });
 
