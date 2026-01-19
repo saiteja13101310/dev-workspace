@@ -17,4 +17,6 @@ else
   nohup npm start &
 fi
 
-echo "Deployment complete!"
+echo "Checking health..."
+sleep 5
+curl -f http://localhost:3000/health && echo "\nDeployment OK!" || echo "\nHealth check failed!"
