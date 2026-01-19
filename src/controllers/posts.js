@@ -1,5 +1,5 @@
 const Post = require('../models/Post');
-const { paginate } = require('../utils/helpers');
+const { paginate, truncate } = require('../utils/helpers'); = require('../utils/helpers');
 
 const listPosts = async (req, res, next) => {
   try {
