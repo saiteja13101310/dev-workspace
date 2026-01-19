@@ -1,9 +1,9 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const settings = require('../config/settings');
-const { cache } = require('../utils/cache');
 const { logger } = require('../utils/logger');
 
+// Token helper
 const signToken = (id) =>
   jwt.sign({ id }, settings.jwt.secret, { expiresIn: settings.jwt.expiresIn });
 
