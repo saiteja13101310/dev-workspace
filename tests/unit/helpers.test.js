@@ -29,6 +29,7 @@ describe('truncate', () => {
   test('truncates long strings', () => expect(truncate('hello world', 5)).toBe('hello...'));
 });
 
+// Edge cases
 describe('chunk', () => {
   test('splits array', () => expect(chunk([1,2,3,4,5], 2)).toEqual([[1,2],[3,4],[5]]));
 });
