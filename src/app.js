@@ -9,11 +9,8 @@ const routes = require('./routes');
 
 const app = express();
 
-const { requestId } = require('./middleware/requestId');
-
-app.use(requestId);
 app.use(helmet());
-app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+app.use(cors({ credentials: true, origin: process.env.CORS_ORIGIN || '*' }));
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
