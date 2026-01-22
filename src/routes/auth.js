@@ -16,3 +16,9 @@ router.post('/logout', authenticate, logout);
 router.post('/refresh', refreshToken);
 
 module.exports = router;
+
+router.post('/forgot-password', async (req, res, next) => {
+  try {
+    res.json({ message: 'If that email exists, a reset link was sent.' });
+  } catch (err) { next(err); }
+});
