@@ -7,9 +7,8 @@ const { listPosts, getPost, createPost, updatePost, deletePost } = require('../c
 router.get('/', listPosts);
 router.get('/:id', getPost);
 router.post('/', authenticate,
-  [body('title').notEmpty().isLength({ max: 200 }), body('content').notEmpty()],
+  [body('title').notEmpty().isLength({ max: 200 }), body('content').notEmpty().isLength({ max: 10000 })],
   validate, createPost);
-// owner-only
 router.put('/:id', authenticate, validate, updatePost);
 router.delete('/:id', authenticate, deletePost);
 
