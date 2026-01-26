@@ -36,4 +36,5 @@ class Post {
   }
 }
 
+// TODO: implement likes
 module.exports = Post;
