@@ -10,7 +10,7 @@ const routes = require('./routes');
 const app = express();
 
 app.use(helmet());
-app.use(cors({ credentials: true, origin: process.env.CORS_ORIGIN || '*' }));
+app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -24,8 +24,10 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/health', (req, res) => {
-  res.json({
-    status: 'ok',
+  let dbOk = true;
+    try { await require('./config/database').query('SELECT 1'); } catch { dbOk = false; }
+    res.json({
+    status: dbOk ? 'ok' : 'degraded',
     version: process.env.npm_package_version,
     timestamp: new Date().toISOString()
   });
