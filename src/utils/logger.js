@@ -16,4 +16,10 @@ if (process.env.NODE_ENV !== 'production') {
   logger.add(new transports.Console({ format: combine(colorize(), simple()) }));
 }
 
-module.exports = { logger };
+const withContext = (ctx) => ({
+  info:  (msg) => logger.info(msg, ctx),
+  warn:  (msg) => logger.warn(msg, ctx),
+  error: (msg) => logger.error(msg, ctx),
+});
+
+module.exports = { logger, withContext };
