@@ -25,14 +25,8 @@ async function migrate() {
     );
 
     CREATE INDEX IF NOT EXISTS idx_posts_user_id ON posts(user_id);
+    ALTER TABLE posts ADD COLUMN IF NOT EXISTS tags TEXT[] DEFAULT '{}';
     CREATE INDEX IF NOT EXISTS idx_users_email   ON users(email);
-
-    CREATE TABLE IF NOT EXISTS password_resets (
-      id         SERIAL PRIMARY KEY,
-      user_id    INTEGER UNIQUE REFERENCES users(id) ON DELETE CASCADE,
-      token      VARCHAR(64) NOT NULL,
-      expires_at TIMESTAMPTZ NOT NULL
-    );
   `);
 
   console.log('Migrations complete!');
