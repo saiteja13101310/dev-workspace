@@ -5,7 +5,7 @@ const listPosts = async (req, res, next) => {
   try {
     const { page = 1, limit = 20 } = req.query;
     const posts = await Post.list({ limit: parseInt(limit), offset: (page-1)*limit });
-    res.json({ posts, ...paginate(posts.length, page, limit) });
+    res.json({ posts, total: posts.length, ...paginate(posts.length, page, limit) });
   } catch (err) { next(err); }
 };
 
@@ -17,7 +17,6 @@ const getPost = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-// Async error boundary
 const createPost = async (req, res, next) => {
   try {
     const post = await Post.create({ ...req.body, userId: req.user.id });
