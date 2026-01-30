@@ -13,13 +13,13 @@ const authenticate = async (req, res, next) => {
     req.user = user;
     next();
   } catch (err) {
-    const msg = err.name === 'TokenExpiredError' ? 'Token expired, please refresh' : 'Invalid token';
+    const msg = err.name === 'TokenExpiredError' ? 'Token expired' : 'Invalid token';
     res.status(401).json({ error: msg });
   }
 };
 
 const authorize = (...roles) => (req, res, next) => {
-  if (!roles.includes(req.user?.role)) {
+  if (!req.user || !roles.includes(req.user.role)) {
     return res.status(403).json({ error: 'Insufficient permissions' });
   }
   next();
