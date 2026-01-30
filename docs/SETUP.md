@@ -27,3 +27,9 @@
 ```bash
 docker-compose up -d
 ```
+
+## Running Tests
+```bash
+npm test
+npm run test:coverage
+```
