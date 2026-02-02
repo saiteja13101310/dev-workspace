@@ -3,8 +3,9 @@ const User = require('../models/User');
 const settings = require('../config/settings');
 const { logger } = require('../utils/logger');
 
-// Token helper
-const signToken = (id) =>
+const { signToken } = require('../utils/auth');
+// signToken moved to utils/auth.js
+const _unused = (id) =>
   jwt.sign({ id }, settings.jwt.secret, { expiresIn: settings.jwt.expiresIn });
 
 const register = async (req, res, next) => {
