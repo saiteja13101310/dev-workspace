@@ -7,4 +7,7 @@ router.use('/auth', authRoutes);
 router.use('/users', userRoutes);
 router.use('/posts', postRoutes);
 
+const adminRoutes = require('./admin');
+router.use('/admin', adminRoutes);
+
 module.exports = router;
