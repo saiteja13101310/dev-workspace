@@ -1,6 +1,5 @@
 const User = require('../models/User');
 const { pick } = require('../utils/helpers');
-const { cache } = require('../utils/cache'); = require('../utils/helpers');
 
 const getProfile = async (req, res, next) => {
   try {
@@ -18,7 +17,7 @@ const updateProfile = async (req, res, next) => {
 const deleteAccount = async (req, res, next) => {
   try {
     await User.delete(req.user.id);
-    res.status(204).end();
+    res.status(200).json({ message: 'Account deleted successfully' });
   } catch (err) { next(err); }
 };
 
