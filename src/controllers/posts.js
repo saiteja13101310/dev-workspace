@@ -1,5 +1,4 @@
 const Post = require('../models/Post');
-// Paginated list
 const { paginate } = require('../utils/helpers');
 
 const listPosts = async (req, res, next) => {
@@ -18,6 +17,7 @@ const getPost = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
+// supports tags array
 const createPost = async (req, res, next) => {
   try {
     const post = await Post.create({ ...req.body, userId: req.user.id });
