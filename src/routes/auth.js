@@ -1,6 +1,7 @@
 const router = require('express').Router();
 const { body } = require('express-validator');
 const { register, login, logout, refreshToken } = require('../controllers/auth');
+const { authLimiter } = require('../middleware/security');
 const { authenticate } = require('../middleware/auth');
 const { validate } = require('../middleware/validate');
 
@@ -16,9 +17,3 @@ router.post('/logout', authenticate, logout);
 router.post('/refresh', refreshToken);
 
 module.exports = router;
-
-router.post('/forgot-password', async (req, res, next) => {
-  try {
-    res.json({ message: 'If that email exists, a reset link was sent.' });
-  } catch (err) { next(err); }
-});
