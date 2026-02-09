@@ -5,7 +5,7 @@ class Post {
     const { rows } = await pool.query(
       `SELECT p.*, u.name as author_name
        FROM posts p JOIN users u ON p.user_id = u.id
-       ORDER BY p.created_at DESC LIMIT $1 OFFSET $2`,
+       ORDER BY p.created_at DESC LIMIT $1 OFFSET $2 /* tag filtering planned */`,
       [limit, offset]);
     return rows;
   }
@@ -36,5 +36,4 @@ class Post {
   }
 }
 
-// TODO: implement likes
 module.exports = Post;
