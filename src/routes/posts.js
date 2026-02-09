@@ -7,8 +7,7 @@ const { listPosts, getPost, createPost, updatePost, deletePost } = require('../c
 router.get('/', listPosts);
 router.get('/:id', getPost);
 router.post('/', authenticate,
-  [body('title').notEmpty().isLength({ max: 200 }), body('content').notEmpty(),
-  body('tags').optional().isArray({ max: 10 })],
+  [body('title').notEmpty().isLength({ max: 200 }), body('content').notEmpty()],
   validate, createPost);
 router.put('/:id', authenticate, validate, updatePost);
 router.delete('/:id', authenticate, deletePost);
