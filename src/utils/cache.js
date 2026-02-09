@@ -30,4 +30,12 @@ class Cache {
 const cache = new Cache();
 setInterval(() => cache.cleanup(), 10 * 60 * 1000);
 
+  stats() {
+    return { size: this.store.size };
+  }
+}
+
+const cache = new Cache();
+setInterval(() => cache.cleanup(), 10 * 60 * 1000);
+
 module.exports = { Cache, cache };
