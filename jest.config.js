@@ -7,4 +7,5 @@ module.exports = {
   },
   verbose: true,
   testTimeout: 10000,
+  globalSetup: './tests/setup.js',
 };
