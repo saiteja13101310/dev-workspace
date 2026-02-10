@@ -25,7 +25,6 @@ async function migrate() {
     );
 
     CREATE INDEX IF NOT EXISTS idx_posts_user_id ON posts(user_id);
-    ALTER TABLE posts ADD COLUMN IF NOT EXISTS tags TEXT[] DEFAULT '{}';
     CREATE INDEX IF NOT EXISTS idx_users_email   ON users(email);
   `);
 
