@@ -30,3 +30,13 @@ Base URL: `/api/v1`  |  Auth: `Authorization: Bearer <token>`
 ### POST /posts *(auth)*  —  **Body:** `{ title, content }`
 ### PUT /posts/:id *(auth, owner)*
 ### DELETE /posts/:id *(auth, owner/admin)*
+
+## Admin
+
+### GET /admin/stats *(admin only)*
+Returns platform statistics.
+
+**200:**
+```json
+{ "users": 42, "posts": 128 }
+```
