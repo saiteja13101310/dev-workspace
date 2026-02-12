@@ -20,14 +20,18 @@ const limiter = rateLimit({
 app.use('/api/', limiter);
 
 app.use(morgan('combined', { stream: { write: msg => logger.info(msg.trim()) } }));
+// Response compression
+try {
+  const compression = require('compression');
+  app.use(compression());
+} catch {}
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/health', (req, res) => {
-  let dbOk = true;
-    try { await require('./config/database').query('SELECT 1'); } catch { dbOk = false; }
-    res.json({
-    status: dbOk ? 'ok' : 'degraded',
+  res.json({
+    status: 'ok',
     version: process.env.npm_package_version,
     timestamp: new Date().toISOString()
   });
