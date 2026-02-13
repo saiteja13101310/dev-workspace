@@ -32,7 +32,12 @@ describe('Users', () => {
   });
 });
 
-// Posts tests
+describe('Admin', () => {
+  it('GET /admin/stats requires admin auth', async () => {
+    expect((await request(app).get('/api/v1/admin/stats')).status).toBe(401);
+  });
+});
+
 describe('Posts', () => {
   it('GET /posts returns 200', async () => {
     expect((await request(app).get('/api/v1/posts')).status).toBe(200);
