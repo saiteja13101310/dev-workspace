@@ -25,5 +25,8 @@ npm run test:coverage
 ## Deployment
 See [docs/DEPLOY.md](docs/DEPLOY.md) for instructions.
 
+## Admin API
+See [docs/API.md](docs/API.md) for admin endpoints.
+
 ## API Reference
 See [docs/API.md](docs/API.md)
