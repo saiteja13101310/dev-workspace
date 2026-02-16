@@ -25,6 +25,8 @@ const login = async (req, res, next) => {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
     logger.info(`User login: ${user.id}`);
+    const { auditLog } = require('../utils/audit');
+    auditLog('user.login', user.id, { email: user.email });
     res.json({ user: { id: user.id, name: user.name, email: user.email }, token: signToken(user.id) });
   } catch (err) { next(err); }
 };
