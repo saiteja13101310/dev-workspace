@@ -5,7 +5,7 @@ class Post {
     const { rows } = await pool.query(
       `SELECT p.*, u.name as author_name
        FROM posts p JOIN users u ON p.user_id = u.id
-       ORDER BY p.created_at DESC LIMIT $1 OFFSET $2 /* tag filtering planned */`,
+       ORDER BY p.created_at DESC LIMIT $1 OFFSET $2`,
       [limit, offset]);
     return rows;
   }
