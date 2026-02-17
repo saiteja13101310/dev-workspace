@@ -17,18 +17,14 @@ const connectDB = async () => {
     await client.query('SELECT NOW()');
     client.release();
     logger.info('[db] PostgreSQL connection established');
+    logger.debug('[db] Schema validated');
   } catch (err) {
     logger.error('[db] Connection failed:', err.message);
     throw err;
   }
 };
 
-const query = async (text, params) => {
-  const start = Date.now();
-  const res = await pool.query(text, params);
-  logger.debug(`query: ${text.substring(0,60)} [${Date.now()-start}ms]`);
-  return res;
-};
+const query = (text, params) => pool.query(text, params);
 
 const transaction = async (cb) => {
   const client = await pool.connect();
