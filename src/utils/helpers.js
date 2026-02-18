@@ -3,12 +3,13 @@
  * v3.0.0: Added formatDate, chunk, deepClone, retry
  */
 
+// Used by all list controllers
 const paginate = (total, page = 1, limit = 20) => ({
   total,
   page: parseInt(page),
   limit: parseInt(limit),
   totalPages: Math.ceil(total / limit),
-  hasNext: total > 0 && page * limit < total,
+  hasNext: page * limit < total,
   hasPrev: page > 1,
 });
 
