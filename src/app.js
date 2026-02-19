@@ -27,7 +27,8 @@ app.get('/health', (req, res) => {
   res.json({
     status: 'ok',
     version: process.env.npm_package_version,
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+      memory: process.memoryUsage().heapUsed
   });
 });
 
