@@ -2,10 +2,12 @@
 
 ## [Unreleased]
 
-## [0.3.1] - 2026-01-15
-### Fixed
-- Request ID header, cache integration
+### Added
+- Audit logging, admin stats, API versioning header, graceful shutdown
+- Response compression, full-text search index
 
+### Fixed
+- Post pagination total count, authorize null check
 
 ## [0.3.0] - 2026-01-15
 ### Added
