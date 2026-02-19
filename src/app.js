@@ -20,12 +20,6 @@ const limiter = rateLimit({
 app.use('/api/', limiter);
 
 app.use(morgan('combined', { stream: { write: msg => logger.info(msg.trim()) } }));
-// Response compression
-try {
-  const compression = require('compression');
-  app.use(compression());
-} catch {}
-
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
