@@ -36,4 +36,5 @@ class Post {
   }
 }
 
+Post.STATUS = { DRAFT: 'draft', PUBLISHED: 'published' };
 module.exports = Post;
