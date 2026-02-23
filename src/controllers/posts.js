@@ -17,7 +17,6 @@ const getPost = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-// supports tags array
 const createPost = async (req, res, next) => {
   try {
     const post = await Post.create({ ...req.body, userId: req.user.id });
