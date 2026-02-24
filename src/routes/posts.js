@@ -4,6 +4,7 @@ const { authenticate } = require('../middleware/auth');
 const { validate } = require('../middleware/validate');
 const { listPosts, getPost, createPost, updatePost, deletePost } = require('../controllers/posts');
 
+// visibility filtering
 router.get('/', listPosts);
 router.get('/:id', getPost);
 router.post('/', authenticate,
