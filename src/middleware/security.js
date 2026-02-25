@@ -6,6 +6,7 @@ const authLimiter = rateLimit({
   message: { error: 'Too many login attempts, please try again in 15 minutes.' },
   standardHeaders: true,
   legacyHeaders: false,
+  skip: (req) => req.path === '/health',
 });
 
 const apiLimiter = rateLimit({
