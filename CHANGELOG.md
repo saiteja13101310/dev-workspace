@@ -2,12 +2,11 @@
 
 ## [Unreleased]
 
-### Added
-- Audit logging, admin stats, API versioning header, graceful shutdown
-- Response compression, full-text search index
-
-### Fixed
-- Post pagination total count, authorize null check
+## [1.0.0] - 2026-02-26
+### Changed
+- Production-ready release
+- All endpoints tested and documented
+- Docker + CI/CD pipeline active
 
 ## [0.3.0] - 2026-01-15
 ### Added
