@@ -1,6 +1,6 @@
 {
   "name": "dev-workspace",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Personal development workspace",
   "main": "src/index.js",
   "scripts": {
@@ -22,7 +22,7 @@
     "express-validator": "^7.0.0",
     "morgan": "^1.10.0",
     "cors": "^2.8.5",
-    "helmet": "^7.1.0",
+    "helmet": "^7.0.0",
     "express-rate-limit": "^6.7.0",
     "winston": "^3.11.0"
   },
